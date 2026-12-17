@@ -1,0 +1,26 @@
+# Ubuntu / Python 3.10, PyTorch CUDA 13.0 builds
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.9.1+cu130
+torchvision==0.24.1+cu130
+
+# Contour extraction, image processing and weight prediction
+numpy==1.26.4
+scipy==1.15.3
+opencv-python==4.11.0.86
+Pillow==12.1.0
+tqdm==4.67.1
+pycocotools==2.0.11
+geomloss==0.2.6
+shapely==2.1.2
+
+# Local DCNv2 build tools
+packaging==26.0
+setuptools==80.9.0
+wheel==0.45.1
+ninja>=1.11,<2
+
+# Additional dependencies for the web application
+fastapi>=0.115.6,<1
+starlette>=0.44,<2
+uvicorn>=0.30,<1
+python-multipart>=0.0.20,<1

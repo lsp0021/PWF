@@ -1,0 +1,43 @@
+# Local Python environments and tool caches
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Native DCNv2 build products
+build/
+dist/
+*.egg-info/
+*.so
+*.pyd
+*.dll
+*.o
+*.obj
+
+# Datasets, checkpoints, uploads and reports
+/data/
+/dataset/
+/CIEN/data/
+/output/
+/outputs/
+/training_runs/
+/inference_runs/
+/web_runs/
+/.local_runtime/
+/weights_manifest.json
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.onnx
+*.npz
+*.log
+events.out.tfevents.*
