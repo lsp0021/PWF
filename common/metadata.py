@@ -1,4 +1,4 @@
-"""Join contour image names to authoritative CSV identities and weight labels."""
+"""Match image names to pig IDs, dates and weight labels."""
 
 import csv
 import math
@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path, PurePosixPath
 
-from fold_paths import dataset_for_fold
+from .paths import dataset_for_fold
 
 DEFAULT_CSV = dataset_for_fold(None, None)[0] / 'pig_data.csv'
 

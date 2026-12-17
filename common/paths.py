@@ -3,15 +3,18 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FOLDS = (1, 2, 3, 4, 5)
 DEFAULT_FOLD = 2
 DATA_ROOT = ROOT / 'dataset'
 RESULT_ROOT = ROOT / 'output'
+CIEN_DIR = 'CIEN'
+MOBILENET_DIR = 'MobileNetV3_Large'
+APN_DIR = 'APN'
 CHECKPOINT_STAGES = {
-    'cien_checkpoint': 'CIEN',
-    'rgb_checkpoint': 'single_image',
-    'apn_checkpoint': 'time_series',
+    'cien_checkpoint': CIEN_DIR,
+    'rgb_checkpoint': MOBILENET_DIR,
+    'apn_checkpoint': APN_DIR,
 }
 
 

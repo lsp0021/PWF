@@ -5,7 +5,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from model_options import MOBILENET_BATCH_SIZE, NUM_WORKERS
+from common.loader_options import MOBILENET_BATCH_SIZE, NUM_WORKERS
+from common.paths import MOBILENET_DIR
 
 
 class MaskedImages:
@@ -20,7 +21,8 @@ class MaskedImages:
 
     def __getitem__(self, index):
         import cv2
-        from inference_metadata import resolve_image_path
+
+        from common.metadata import resolve_image_path
 
         from .preprocessing import polygon_mask, prepare_image, read_image, validate_polygon
 
@@ -66,10 +68,11 @@ def run(
 
     import numpy as np
     import torch
-    from inference_io import artifact, stage_paths, write_record
-    from inference_metadata import DEFAULT_CSV, Metadata, normalized_name
-    from inference_reporting import progress, regression_metrics, summary
     from torch.utils.data import DataLoader
+
+    from common.artifacts import artifact, stage_paths, write_record
+    from common.metadata import DEFAULT_CSV, Metadata, normalized_name
+    from inference.reporting import progress, regression_metrics, summary
 
     from .model import CSNet
 
@@ -167,7 +170,7 @@ def run(
         output.record / 'inference_run.json',
         {
             'run_id': run_id,
-            'stage': 'single_image',
+            'stage': MOBILENET_DIR,
             'status': 'complete',
             'model': artifact(checkpoint),
             'input_contours': artifact(contours),

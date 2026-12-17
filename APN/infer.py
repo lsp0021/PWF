@@ -6,14 +6,16 @@ from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from inference_reporting import progress, summary
-from inference_reporting import regression_metrics as metrics
-from model_options import APN_BATCH_SIZE, NUM_WORKERS
+from common.loader_options import APN_BATCH_SIZE, NUM_WORKERS
+from common.paths import APN_DIR
+from inference.reporting import progress, summary
+from inference.reporting import regression_metrics as metrics
 
 
 def build_dataset(predictions, metadata_csv, annotations, horizons=range(1, 29), run_id=None):
     import numpy as np
-    from inference_metadata import Metadata, normalized_name
+
+    from common.metadata import Metadata, normalized_name
 
     from .data import ForecastDataset, PredictedHistoryDataset
 
@@ -103,9 +105,10 @@ def run(
 
     import numpy as np
     import torch
-    from inference_io import artifact, stage_paths, write_record
-    from inference_metadata import DEFAULT_CSV
     from torch.utils.data import DataLoader
+
+    from common.artifacts import artifact, stage_paths, write_record
+    from common.metadata import DEFAULT_CSV
 
     from .model import FutureWeightAPN, model_config_from_checkpoint
 
@@ -228,7 +231,7 @@ def run(
         output.record / 'inference_run.json',
         {
             'run_id': run_id,
-            'stage': 'time_series',
+            'stage': APN_DIR,
             'status': 'complete',
             'protocol': report['protocol'],
             'model': artifact(checkpoint),

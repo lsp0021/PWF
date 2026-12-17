@@ -26,7 +26,7 @@ nvcc --version
 
 Train one fold at a time (`--fold` 1–5). Training uses the first GPU (`cuda:0`) by default. Add `--device cpu` to train on the CPU.
 
-Set `--dataset-path` to the directory containing `5fold/` and `--output-path` to the training output directory. The examples below read `./dataset/5fold/2/` and save checkpoints and logs under `./output/2/`.
+Set `--dataset-path` to the directory containing `5fold/` and `--output-path` to the training output directory. The examples below read `./dataset/5fold/2/` and save checkpoints and logs under `./output/2/<model>/`, where `<model>` is `CIEN`, `MobileNetV3_Large`, or `APN`.
 
 Training and testing use the same defaults. Each model has its own batch size.
 
@@ -90,7 +90,7 @@ Add `--check` to either command to verify the input paths without running the mo
 
 ## Step 5. Forecast weight in the web app
 
-The pretrained package contains only 15 checkpoints across five folds. For the selected fold, the web app reads `<fold>/<stage>/model/best.pth` under `--checkpoint-root` for each of the three stages (`CIEN`, `single_image`, and `time_series`). Web jobs save their results separately under `--output-path`.
+The pretrained package contains 15 checkpoints across five folds. For each model, the web app reads `<fold>/<model>/model/best.pth` under `--checkpoint-root`, for example `2/MobileNetV3_Large/model/best.pth`. Web jobs save their results separately under `--output-path`.
 
 Start the local server on a CUDA GPU. The example uses the training output from Step 3. To use the pretrained package, set `--checkpoint-root` to its `output` directory, for example `./pretrained/output`.
 

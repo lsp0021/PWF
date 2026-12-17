@@ -1,4 +1,4 @@
-"""Manage inference artifacts, file hashes and execution logs."""
+"""Manage stage directories, file hashes and execution logs."""
 
 import hashlib
 import json

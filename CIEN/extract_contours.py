@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import chain, groupby, islice
 from pathlib import Path
 
-from model_options import CIEN_BATCH_SIZE, NUM_WORKERS
+from common.loader_options import CIEN_BATCH_SIZE, NUM_WORKERS
 
 IMG_EXTS = {'.jpg', '.jpeg', '.png', '.bmp', '.tif', '.tiff', '.webp'}
 
@@ -152,9 +152,10 @@ def run_infer(cfg, args):
     from time import perf_counter
 
     import torch
-    from inference_io import write_record
-    from inference_reporting import progress, summary
     from torch.utils.data import DataLoader
+
+    from common.artifacts import write_record
+    from inference.reporting import progress, summary
 
     from . import nms
     from .contour_order_fix.infer import ContourOrderPool, write_ordered_document

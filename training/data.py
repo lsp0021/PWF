@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from inference_metadata import Metadata, normalized_name, resolve_image_path
+from common.metadata import Metadata, normalized_name, resolve_image_path
 
 SPLITS = ('train', 'val', 'test')
 
@@ -88,6 +88,7 @@ class RGBDataset:
 
     def __getitem__(self, index):
         import torch
+
         from MobileNetV3_Large.preprocessing import (
             polygon_mask,
             prepare_image,

@@ -5,10 +5,10 @@ from pathlib import Path
 from uuid import uuid4
 
 import torch
-from fold_paths import DEFAULT_FOLD, FOLDS
-from inference_io import artifact, write_record
-from model_options import validate_loader_options
 
+from common.artifacts import artifact, write_record
+from common.loader_options import validate_loader_options
+from common.paths import DEFAULT_FOLD, FOLDS
 from training.checkpoint import TrainingCheckpoint, validate_resume
 from training.common import fit_regression, load_initial, loader, setup
 from training.data import SPLITS, CIENDataset, RGBDataset, resolve_predictions, split_records

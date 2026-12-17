@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from fold_paths import DEFAULT_FOLD, FOLDS, add_checkpoint_root_argument
+from common.paths import DEFAULT_FOLD, FOLDS, add_checkpoint_root_argument
 
 
 def main():
@@ -36,6 +36,7 @@ def main():
     except FileNotFoundError as error:
         parser.error(str(error))
     import uvicorn
+
     from web_app.app import create_app
 
     # One HTTP process with one sequential GPU queue.

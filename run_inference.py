@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-from fold_paths import (
+from common.loader_options import add_loader_options, validate_loader_options
+from common.paths import (
     FOLDS,
     RESULT_ROOT,
     add_checkpoint_arguments,
@@ -13,8 +14,7 @@ from fold_paths import (
     resolve_checkpoints,
     run_output,
 )
-from inference_pipeline import STAGES, execute
-from model_options import add_loader_options, validate_loader_options
+from inference.pipeline import STAGES, execute
 
 
 def parser():

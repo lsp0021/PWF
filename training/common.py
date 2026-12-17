@@ -5,10 +5,10 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from inference_io import stage_paths, write_record
-from inference_reporting import weight_errors
 from torch.utils.data import DataLoader, RandomSampler
 
+from common.artifacts import stage_paths, write_record
+from inference.reporting import weight_errors
 from training.checkpoint import TrainingCheckpoint
 from training.progress import training_log
 

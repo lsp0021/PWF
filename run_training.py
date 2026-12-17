@@ -6,16 +6,25 @@ import subprocess
 import sys
 from pathlib import Path
 
-from fold_paths import FOLDS, RESULT_ROOT, ROOT, dataset_for_fold, run_output
-from model_options import validate_loader_options
+from common.loader_options import validate_loader_options
+from common.paths import (
+    APN_DIR,
+    CIEN_DIR,
+    FOLDS,
+    MOBILENET_DIR,
+    RESULT_ROOT,
+    ROOT,
+    dataset_for_fold,
+    run_output,
+)
 from training.options import add_training_options, resolve_hyperparameters
 
-STAGES = {'CIEN': 'CIEN', 'mobileNet': 'single_image', 'APN': 'time_series'}
+STAGES = {'CIEN': CIEN_DIR, 'mobileNet': MOBILENET_DIR, 'APN': APN_DIR}
 
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--stage', choices=['CIEN', 'mobileNet', 'APN', 'all'], required=True)
+    p.add_argument('--stage', choices=[*STAGES, 'all'], required=True)
     p.add_argument('--fold', type=int, choices=FOLDS, help='Fold to train; defaults to 2')
     p.add_argument(
         '--dataset_path',
@@ -38,7 +47,7 @@ def parser():
     p.add_argument(
         '--prediction-root',
         type=Path,
-        help='MobileNet exports with train/val/test/predictions.csv (default: single_image/result in the output fold)',
+        help=f'MobileNet exports for train/val/test (default: {MOBILENET_DIR}/result in the output fold)',
     )
     add_training_options(p)
     p.add_argument('--seed', type=int, default=42)
@@ -82,7 +91,7 @@ def build_commands(args):
     predictions = (
         args.prediction_root.expanduser().resolve()
         if args.prediction_root
-        else args.output_path / 'single_image/result'
+        else args.output_path / MOBILENET_DIR / 'result'
     )
     if args.stage == 'APN':
         for split in SPLITS:

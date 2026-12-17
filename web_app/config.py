@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from fold_paths import DEFAULT_FOLD, RESULT_ROOT, checkpoints_for_fold, resolve_checkpoint_root
+from common.paths import DEFAULT_FOLD, RESULT_ROOT, checkpoints_for_fold, resolve_checkpoint_root
 
 
 @dataclass

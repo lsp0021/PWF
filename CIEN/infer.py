@@ -5,14 +5,14 @@ import os
 import sys
 from pathlib import Path
 
-from fold_paths import ROOT
-from inference_io import (
+from common.artifacts import (
     artifact,
     run_logged,
     stage_paths,
     write_record,
 )
-from model_options import CIEN_BATCH_SIZE, NUM_WORKERS
+from common.loader_options import CIEN_BATCH_SIZE, NUM_WORKERS
+from common.paths import CIEN_DIR, ROOT
 
 
 def run(
@@ -72,7 +72,7 @@ def run(
         output.record / 'inference_run.json',
         {
             'run_id': run_id or uuid4().hex,
-            'stage': 'CIEN',
+            'stage': CIEN_DIR,
             'status': 'complete',
             'start': 'images',
             'network_status': 'complete',

@@ -2,24 +2,25 @@
 
 import json
 
-from inference_io import artifact, copy_artifact, stage_paths, write_record
+from common.artifacts import artifact, copy_artifact, stage_paths, write_record
+from common.paths import APN_DIR, CIEN_DIR, MOBILENET_DIR
 
-STAGES = ('CIEN', 'single_image', 'time_series')
+STAGES = (CIEN_DIR, MOBILENET_DIR, APN_DIR)
 
 
 def execute(args, contours, plan):
     paths = {name: stage_paths(args.output / name) for name in STAGES}
     run_id = plan['run_id']
     pipeline = dict(plan, status='running', stages={name: {'status': 'pending'} for name in STAGES})
-    pipeline_record = paths['time_series'].record / 'pipeline_run.json'
+    pipeline_record = paths[APN_DIR].record / 'pipeline_run.json'
     for name in STAGES:
         write_record(
             paths[name].record / 'inference_run.json', {'run_id': run_id, 'stage': name, 'status': 'pending'}
         )
     write_record(pipeline_record, pipeline)
-    active_stage = 'CIEN'
+    active_stage = CIEN_DIR
     try:
-        cien = paths['CIEN']
+        cien = paths[CIEN_DIR]
         if args.start == 'images':
             from CIEN.infer import run as infer_cien
 
@@ -39,7 +40,7 @@ def execute(args, contours, plan):
             ordered = copy_artifact(contours, cien.result / 'ordered_contours.json')
             cien_record = {
                 'run_id': run_id,
-                'stage': 'CIEN',
+                'stage': CIEN_DIR,
                 'status': 'complete',
                 'start': 'ordered',
                 'network_status': 'skipped',
@@ -52,37 +53,38 @@ def execute(args, contours, plan):
             write_record(cien.record / 'inference_run.json', cien_record)
         else:
             raise ValueError('Only images and ordered entry points are supported')
-        pipeline['stages']['CIEN'] = cien_record
+        pipeline['stages'][CIEN_DIR] = cien_record
         write_record(pipeline_record, pipeline)
 
-        active_stage = 'single_image'
+        active_stage = MOBILENET_DIR
         from MobileNetV3_Large import infer as rgb
 
         predictions = rgb.run(
             ordered,
             args.images,
             args.rgb_checkpoint,
-            paths['single_image'].root,
+            paths[MOBILENET_DIR].root,
             args.device,
             batch_size=args.mobilenet_batch_size,
             num_workers=args.num_workers,
             metadata_csv=args.metadata_csv,
             run_id=run_id,
         )
-        pipeline['stages']['single_image'] = json.loads(
-            (paths['single_image'].record / 'inference_run.json').read_text(encoding='utf-8')
+        rgb_record = json.loads(
+            (paths[MOBILENET_DIR].record / 'inference_run.json').read_text(encoding='utf-8')
         )
-        if pipeline['stages']['single_image']['input_contours'] != cien_record['output_ordered_contours']:
+        pipeline['stages'][MOBILENET_DIR] = rgb_record
+        if rgb_record['input_contours'] != cien_record['output_ordered_contours']:
             raise ValueError('Single-image input does not match this run ordered contour artifact')
         write_record(pipeline_record, pipeline)
 
-        active_stage = 'time_series'
+        active_stage = APN_DIR
         from APN.infer import run as forecast
 
         future = forecast(
             predictions,
             args.apn_checkpoint,
-            paths['time_series'].root,
+            paths[APN_DIR].root,
             args.device,
             args.horizons,
             args.history_end,
@@ -92,13 +94,9 @@ def execute(args, contours, plan):
             batch_size=args.apn_batch_size,
             num_workers=args.num_workers,
         )
-        pipeline['stages']['time_series'] = json.loads(
-            (paths['time_series'].record / 'inference_run.json').read_text(encoding='utf-8')
-        )
-        if (
-            pipeline['stages']['time_series']['input_predictions']
-            != pipeline['stages']['single_image']['output_predictions']
-        ):
+        apn_record = json.loads((paths[APN_DIR].record / 'inference_run.json').read_text(encoding='utf-8'))
+        pipeline['stages'][APN_DIR] = apn_record
+        if apn_record['input_predictions'] != rgb_record['output_predictions']:
             raise ValueError('APN input does not match this run single-image predictions artifact')
         pipeline.update(status='complete', final_predictions=artifact(future))
         write_record(pipeline_record, pipeline)

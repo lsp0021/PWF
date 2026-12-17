@@ -6,6 +6,7 @@ import time
 import traceback
 from pathlib import Path
 
+from common.paths import CIEN_DIR, MOBILENET_DIR
 from web_app.config import Settings, atomic_json, read_json
 
 
@@ -52,7 +53,7 @@ def execute(job):
     ordered = cien(
         job / 'input',
         checkpoints['cien_checkpoint'],
-        job / 'stages/CIEN',
+        job / 'stages' / CIEN_DIR,
         device,
     )
     document = read_json(ordered)
@@ -119,7 +120,7 @@ def execute(job):
         ordered,
         job / 'input',
         checkpoints['rgb_checkpoint'],
-        job / 'stages/single_image',
+        job / 'stages' / MOBILENET_DIR,
         device,
         metadata_csv=metadata,
     )

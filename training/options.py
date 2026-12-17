@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass
 
 from APN.training_schedule import MAX_EPOCHS
-from model_options import add_loader_options
+from common.loader_options import add_loader_options
 
 
 @dataclass(frozen=True)

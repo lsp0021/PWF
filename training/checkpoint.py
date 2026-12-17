@@ -5,8 +5,8 @@ import random
 
 import numpy as np
 import torch
-from inference_io import sha256
 
+from common.artifacts import sha256
 from training.data import resolve_predictions
 
 
